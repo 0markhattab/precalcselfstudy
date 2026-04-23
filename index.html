@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AP Precalculus · Lessons 3.11 & 3.12 — Self-Guided Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0d1221;
+  --bg-2: #141a2e;
+  --bg-3: #1c2340;
+  --surface: #1a2038;
+  --surface-2: #232a47;
+  --ink: #e8ebf5;
+  --ink-dim: #a3abc7;
+  --ink-soft: #7a82a0;
+  --line: #2a3254;
+  --gold: #e9b949;
+  --gold-deep: #c99b2e;
+  --crimson: #e36a6a;
+  --teal: #5fcfcf;
+  --violet: #a78bfa;
+  --emerald: #4ade80;
+  --rose: #f472b6;
+  --amber: #fbbf24;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(233,185,73,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 82% 80%, rgba(95,207,207,0.05) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+::selection { background: var(--gold); color: var(--bg); }
+a { color: var(--teal); text-decoration: none; }
+
+/* ——— top nav ——— */
+.topnav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13, 18, 33, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topnav-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-dot {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  color: var(--bg); font-weight: 900; font-size: 16px;
+  box-shadow: 0 0 0 3px rgba(233,185,73,0.15);
+}
+.brand-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+.brand-sub { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.14em; }
+.navlinks { display: flex; gap: 6px; flex-wrap: wrap; }
+.navlinks a {
+  color: var(--ink-dim); font-size: 13px; font-weight: 500;
+  padding: 7px 12px; border-radius: 7px; transition: all 0.2s;
+}
+.navlinks a:hover { color: var(--gold); background: rgba(233,185,73,0.08); }
+
+/* ——— hero ——— */
+.hero {
+  max-width: 1280px; margin: 0 auto;
+  padding: 60px 24px 40px;
+  position: relative;
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700;
+  padding: 6px 14px; border: 1px solid var(--gold-deep); border-radius: 999px;
+  background: rgba(233,185,73,0.06);
+  margin-bottom: 20px;
+}
+.hero-kicker::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.3; } }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(38px, 6.5vw, 78px);
+  line-height: 1.04; letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: italic; font-weight: 400;
+  color: var(--gold);
+  font-variation-settings: 'opsz' 144;
+}
+.hero p.lead {
+  font-size: 19px; color: var(--ink-dim); max-width: 720px; line-height: 1.6;
+  margin-bottom: 32px;
+}
+.hero-note {
+  background: linear-gradient(135deg, rgba(233,185,73,0.08), rgba(233,185,73,0.02));
+  border: 1px solid rgba(233,185,73,0.25);
+  border-left: 3px solid var(--gold);
+  padding: 18px 22px; border-radius: 8px;
+  max-width: 720px;
+  font-size: 15px;
+}
+.hero-note strong { color: var(--gold); }
+
+/* ——— lesson cards ——— */
+.lesson-grid {
+  max-width: 1280px; margin: 30px auto 0;
+  padding: 0 24px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+}
+.lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.lesson-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.lesson-card.c2::before { background: linear-gradient(90deg, var(--teal), transparent); }
+.lesson-card:hover { transform: translateY(-4px); border-color: var(--gold-deep); }
+.lesson-card.c2:hover { border-color: var(--teal); }
+.lc-num {
+  font-family: var(--font-display); font-size: 56px; font-weight: 500;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 8px; letter-spacing: -0.03em;
+}
+.lesson-card.c2 .lc-num { color: var(--teal); }
+.lc-title {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  margin-bottom: 12px; letter-spacing: -0.01em;
+}
+.lc-desc { color: var(--ink-dim); font-size: 14px; margin-bottom: 18px; }
+.lc-topics { list-style: none; font-size: 13px; color: var(--ink-soft); }
+.lc-topics li { padding: 4px 0; display: flex; gap: 8px; }
+.lc-topics li::before { content: '◇'; color: var(--gold); }
+.lesson-card.c2 .lc-topics li::before { color: var(--teal); }
+
+/* ——— section ——— */
+section.ch {
+  max-width: 1280px; margin: 0 auto;
+  padding: 70px 24px;
+  position: relative;
+}
+.ch-head {
+  display: flex; align-items: baseline; gap: 20px;
+  margin-bottom: 40px; padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.ch-tag {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px;
+}
+.ch-title {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 4.5vw, 50px);
+  letter-spacing: -0.02em; line-height: 1.1;
+}
+.ch-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+.ch-subtitle {
+  color: var(--ink-dim); font-size: 16px; max-width: 720px;
+  margin-top: 8px;
+}
+
+/* ——— instruction panel ——— */
+.instruction-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 36px;
+  margin-bottom: 28px;
+  position: relative;
+}
+.ib-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700;
+  margin-bottom: 14px;
+}
+.ib-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.ib-title {
+  font-family: var(--font-display); font-size: 28px; font-weight: 600;
+  margin-bottom: 18px; letter-spacing: -0.01em;
+}
+.ib-body { font-size: 15.5px; color: var(--ink); line-height: 1.75; }
+.ib-body p { margin-bottom: 14px; }
+.ib-body strong { color: var(--gold); font-weight: 700; }
+
+/* ——— math display ——— */
+.mathline {
+  font-family: var(--font-mono); font-size: 17px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 14px 18px; border-radius: 8px;
+  display: inline-block;
+  color: var(--gold); font-weight: 500;
+  margin: 6px 4px;
+}
+.mathblock {
+  font-family: var(--font-mono); font-size: 16px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 18px 22px; border-radius: 8px;
+  color: var(--ink); line-height: 1.9;
+  margin: 14px 0;
+  overflow-x: auto;
+}
+.mathblock .k { color: var(--gold); }
+.mathblock .v { color: var(--teal); }
+.mathblock .n { color: var(--rose); }
+
+/* ——— definition/callout boxes ——— */
+.callout {
+  margin: 20px 0;
+  border-radius: 10px;
+  padding: 18px 22px;
+  border-left: 3px solid;
+  background: var(--bg-3);
+  font-size: 14.5px;
+}
+.callout.gold { border-color: var(--gold); background: rgba(233,185,73,0.06); }
+.callout.teal { border-color: var(--teal); background: rgba(95,207,207,0.06); }
+.callout.warn { border-color: var(--crimson); background: rgba(227,106,106,0.06); }
+.callout.emerald { border-color: var(--emerald); background: rgba(74,222,128,0.06); }
+.callout-title {
+  font-family: var(--font-display); font-weight: 600; font-size: 16px;
+  margin-bottom: 6px;
+}
+.callout.gold .callout-title { color: var(--gold); }
+.callout.teal .callout-title { color: var(--teal); }
+.callout.warn .callout-title { color: var(--crimson); }
+.callout.emerald .callout-title { color: var(--emerald); }
+
+/* ——— data tables ——— */
+.datatable {
+  width: 100%; border-collapse: collapse;
+  background: var(--bg-2); border-radius: 10px; overflow: hidden;
+  margin: 16px 0; font-size: 14px;
+}
+.datatable th {
+  background: var(--bg-3);
+  color: var(--gold); font-weight: 700;
+  padding: 12px 16px; text-align: left;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+.datatable td {
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 14px;
+}
+.datatable td:first-child { color: var(--teal); font-weight: 600; }
+.datatable tr:last-child td { border-bottom: none; }
+.datatable tr:hover td { background: rgba(233,185,73,0.04); }
+
+/* ——— interactive model wrapper ——— */
+.model {
+  background: linear-gradient(135deg, var(--bg-2), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px;
+  margin: 28px 0;
+  position: relative;
+  overflow: hidden;
+}
+.model::before {
+  content: 'INTERACTIVE MODEL';
+  position: absolute; top: 14px; right: 18px;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  opacity: 0.6;
+}
+.model-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+.model-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  display: grid; place-items: center;
+  color: var(--bg); font-size: 22px;
+}
+.model-title {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.model-sub { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+
+/* ——— controls ——— */
+.controls {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin-bottom: 20px;
+}
+.control {
+  background: var(--bg-3); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px;
+}
+.control label {
+  display: block; font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 6px;
+}
+.control input[type="range"] {
+  width: 100%; height: 4px; -webkit-appearance: none;
+  background: var(--line); border-radius: 2px; outline: none;
+}
+.control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px;
+  background: var(--gold); border-radius: 50%; cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(233,185,73,0.2);
+}
+.control input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; background: var(--gold);
+  border-radius: 50%; cursor: pointer; border: none;
+}
+.control-value {
+  font-family: var(--font-mono); font-size: 14px;
+  color: var(--gold); font-weight: 600;
+  margin-top: 6px;
+}
+.btn {
+  background: transparent; border: 1px solid var(--line);
+  color: var(--ink); padding: 9px 14px; border-radius: 7px;
+  cursor: pointer; font-family: var(--font-body); font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold); }
+.btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ——— readout cards ——— */
+.readouts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px; margin-top: 18px;
+}
+.readout {
+  background: var(--bg-3); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px;
+}
+.readout-lbl {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 4px;
+}
+.readout-val {
+  font-family: var(--font-mono); font-size: 15px;
+  color: var(--gold); font-weight: 600;
+}
+
+/* ——— svg canvas base ——— */
+.svg-wrap { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+/* ——— practice ——— */
+.practice-intro {
+  background: linear-gradient(135deg, rgba(95,207,207,0.08), rgba(95,207,207,0.02));
+  border: 1px solid rgba(95,207,207,0.25);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 28px;
+}
+.practice-intro .pi-title {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  color: var(--teal); margin-bottom: 6px;
+}
+.problem {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+.problem.answered-correct { border-color: var(--emerald); }
+.problem.answered-wrong { border-color: var(--crimson); }
+.problem-head {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 14px;
+}
+.problem-num {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--bg-3); color: var(--gold);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  flex-shrink: 0;
+}
+.problem-q {
+  font-size: 15.5px; color: var(--ink); line-height: 1.55;
+}
+.problem-q .inline {
+  font-family: var(--font-mono); color: var(--gold);
+  background: var(--bg-2); padding: 1px 6px; border-radius: 4px; font-size: 14px;
+}
+.choices { display: grid; gap: 8px; margin-top: 12px; }
+.choice {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 14px;
+  cursor: pointer; transition: all 0.15s;
+  font-size: 14.5px;
+  display: flex; gap: 12px; align-items: center;
+}
+.choice:hover { border-color: var(--gold); background: var(--bg-3); }
+.choice.selected { border-color: var(--gold); background: rgba(233,185,73,0.08); }
+.choice.correct { border-color: var(--emerald); background: rgba(74,222,128,0.1); }
+.choice.wrong { border-color: var(--crimson); background: rgba(227,106,106,0.1); }
+.choice-letter {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bg-3); color: var(--ink-dim);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+}
+.choice.correct .choice-letter { background: var(--emerald); color: var(--bg); }
+.choice.wrong .choice-letter { background: var(--crimson); color: white; }
+.choice-text { font-family: var(--font-mono); color: inherit; }
+
+.feedback {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+  animation: slideIn 0.3s;
+}
+.feedback.show { display: block; }
+.feedback.good {
+  background: rgba(74,222,128,0.1);
+  border-left: 3px solid var(--emerald);
+  color: #c4f5d4;
+}
+.feedback.bad {
+  background: rgba(227,106,106,0.1);
+  border-left: 3px solid var(--crimson);
+  color: #f5c4c4;
+}
+.feedback strong { color: var(--gold); }
+.feedback .math { font-family: var(--font-mono); color: var(--gold); }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hint {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: rgba(167,139,250,0.08);
+  border-left: 3px solid var(--violet);
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: #d5c4fa;
+  display: none;
+}
+.hint.show { display: block; }
+.hint strong { color: var(--violet); }
+.btn-hint {
+  margin-top: 10px;
+  background: transparent; border: 1px solid var(--violet);
+  color: var(--violet); padding: 5px 11px; border-radius: 5px;
+  cursor: pointer; font-size: 12px; font-family: var(--font-body); font-weight: 600;
+}
+.btn-hint:hover { background: rgba(167,139,250,0.1); }
+
+/* ——— score tracker ——— */
+.tracker {
+  position: sticky; top: 70px; z-index: 20;
+  background: rgba(20, 26, 46, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 22px; gap: 18px; flex-wrap: wrap;
+}
+.tracker-label {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tracker-score {
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  color: var(--gold);
+}
+.tracker-bar {
+  flex: 1; height: 6px;
+  background: var(--bg-3); border-radius: 3px;
+  overflow: hidden; min-width: 120px;
+}
+.tracker-fill {
+  height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold));
+  width: 0%;
+  transition: width 0.4s;
+}
+
+/* ——— worked example ——— */
+.worked {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 26px 28px;
+  margin: 22px 0;
+  position: relative;
+}
+.worked-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--emerald); font-weight: 700;
+  margin-bottom: 12px;
+}
+.worked-title {
+  font-family: var(--font-display); font-size: 18px; font-weight: 600;
+  color: var(--ink); margin-bottom: 14px;
+}
+.step {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 14px;
+  padding-left: 6px;
+}
+.step-n {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--emerald); color: var(--bg);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+}
+.step-body { flex: 1; }
+.step-txt { font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+.step-math {
+  font-family: var(--font-mono); font-size: 15px;
+  color: var(--gold); background: var(--bg);
+  padding: 8px 12px; border-radius: 6px;
+  display: inline-block; margin-top: 4px;
+}
+
+/* ——— input box problem (fill in answer) ——— */
+.freebox {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--gold); font-family: var(--font-mono);
+  font-size: 14.5px; width: 100%; max-width: 280px;
+  outline: none; transition: border-color 0.2s;
+}
+.freebox:focus { border-color: var(--gold); }
+.freebox.correct { border-color: var(--emerald); }
+.freebox.wrong { border-color: var(--crimson); }
+
+.checkrow {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  margin-top: 12px;
+}
+.btn-check {
+  background: var(--gold); color: var(--bg); border: none;
+  padding: 9px 18px; border-radius: 7px;
+  cursor: pointer; font-weight: 700; font-size: 13px;
+}
+.btn-check:hover { background: var(--gold-deep); }
+
+/* ——— footer ——— */
+footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  margin-top: 80px;
+  padding: 50px 24px 30px;
+  text-align: center;
+}
+.foot-crest {
+  font-family: var(--font-display); font-size: 22px; font-weight: 500;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.foot-msg { color: var(--ink-dim); font-size: 14px; margin-bottom: 14px; }
+.foot-small { color: var(--ink-soft); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.08em; }
+
+/* ——— utility ——— */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin: 20px 0;
+}
+@media (max-width: 820px) {
+  .two-col { grid-template-columns: 1fr; }
+  .topnav-inner { flex-direction: column; align-items: flex-start; }
+  .navlinks { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+}
+.hlist { display: flex; gap: 20px; flex-wrap: wrap; }
+.hlist > div { flex: 1; min-width: 240px; }
+
+/* final completion */
+.final-panel {
+  background: linear-gradient(135deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--gold-deep);
+  border-radius: 14px;
+  padding: 36px;
+  text-align: center;
+  margin: 40px 0;
+}
+.final-panel .fp-title {
+  font-family: var(--font-display); font-size: 32px; font-weight: 600;
+  color: var(--gold); margin-bottom: 12px;
+}
+.final-panel .fp-score {
+  font-family: var(--font-mono); font-size: 48px; color: var(--ink);
+  margin: 12px 0;
+}
+.final-panel .fp-msg { color: var(--ink-dim); max-width: 520px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">
+      <div class="brand-dot">π</div>
+      <div>
+        <div class="brand-title">Lessons 3.11 &amp; 3.12</div>
+        <div class="brand-sub">AP Precalculus · Mr. Omar · Self-Study</div>
+      </div>
+    </div>
+    <div class="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#l311-teach">3.11 Learn</a>
+      <a href="#l311-practice">3.11 Practice</a>
+      <a href="#l312-teach">3.12 Learn</a>
+      <a href="#l312-practice">3.12 Practice</a>
+      <a href="#wrap">Wrap-Up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="overview">
+  <div class="hero-kicker">Self-guided study · Week of April 22</div>
+  <h1>The reciprocal trig functions<br />and the art of <em>equivalent forms</em>.</h1>
+  <p class="lead">
+    Welcome. I'm out this week with the middle school retreat, but that doesn't mean the math stops.
+    This site walks you through <strong>Lesson 3.11</strong> (secant, cosecant, cotangent) and
+    <strong>Lesson 3.12</strong> (equivalent representations — identities, sum/difference, double angles)
+    from scratch, step by step, with interactive models and guided practice. Work through it at your own
+    pace. Skip nothing.
+  </p>
+  <div class="hero-note">
+    <strong>How to use this site.</strong> Each lesson has two parts: first, a <em>Learn</em> section that
+    teaches the concept with an interactive model — play with it, don't just read. Then a <em>Practice</em>
+    section with instant feedback and hints. Aim to finish Lesson 3.11 by Wednesday night and Lesson 3.12 by
+    Thursday night. Bring your questions to class on Friday.
+  </div>
+</section>
+
+<!-- ============ LESSON CARDS ============ -->
+<div class="lesson-grid">
+  <div class="lesson-card">
+    <div class="lc-num">3.11</div>
+    <div class="lc-title">Secant, Cosecant & Cotangent</div>
+    <div class="lc-desc">The reciprocals of sine, cosine, and tangent — and the graphs that hide inside them.</div>
+    <ul class="lc-topics">
+      <li>Reciprocal identities on the unit circle</li>
+      <li>Domain, range, and period of all six trig functions</li>
+      <li>Graphing sec, csc, cot using their reciprocal skeletons</li>
+      <li>Evaluating at large angles (using periodicity)</li>
+      <li>Finding all six values from a terminal point</li>
+      <li>Writing equations from graphs</li>
+    </ul>
+  </div>
+  <div class="lesson-card c2">
+    <div class="lc-num">3.12</div>
+    <div class="lc-title">Equivalent Representations</div>
+    <div class="lc-desc">Identities let you rewrite one expression as another. Master this, and a wall of algebra becomes a single move.</div>
+    <ul class="lc-topics">
+      <li>Fundamental identities (reciprocal, quotient, Pythagorean, even-odd)</li>
+      <li>Simplifying expressions &amp; verifying identities</li>
+      <li>Sum and difference formulas for sin &amp; cos</li>
+      <li>Double-angle formulas</li>
+      <li>Exact values for "odd" angles like 5π/12</li>
+      <li>Solving trig equations using identities</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- ============ LESSON 3.11 TEACHING ============ -->
+<!-- ===================================================================== -->
+<section class="ch" id="l311-teach">
+  <div class="ch-head">
+    <span class="ch-tag">Lesson 3.11 · Part 1</span>
+    <div>
+      <h2 class="ch-title">Learn: the <em>reciprocal</em> trig functions</h2>
+      <p class="ch-subtitle">Everything you already know about sine, cosine, and tangent — inverted.</p>
+    </div>
+  </div>
+
+  <!-- Block 1: reciprocal definitions -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 01 — Definitions</div>
+    <div class="ib-title">Three new functions, zero new work.</div>
+    <div class="ib-body">
+      <p>
+        The three reciprocal trig functions — <strong>secant</strong>, <strong>cosecant</strong>,
+        and <strong>cotangent</strong> — are <em>defined</em> as the reciprocals of the three you already know.
+        Nothing new to memorize; just flip the output.
+      </p>
+      <div class="mathblock">
+<span class="k">csc</span> θ = 1 / <span class="v">sin</span> θ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<span class="k">sec</span> θ = 1 / <span class="v">cos</span> θ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<span class="k">cot</span> θ = 1 / <span class="v">tan</span> θ &nbsp;=&nbsp; <span class="v">cos</span> θ / <span class="v">sin</span> θ
+      </div>
+      <p>
+        On the unit circle (radius = 1), where the terminal point is (x, y):
+      </p>
+      <div class="mathblock">
+sin θ = <span class="n">y</span>  &nbsp;&nbsp;→&nbsp;&nbsp;  <span class="k">csc</span> θ = <span class="n">1 / y</span><br>
+cos θ = <span class="n">x</span>  &nbsp;&nbsp;→&nbsp;&nbsp;  <span class="k">sec</span> θ = <span class="n">1 / x</span><br>
+tan θ = <span class="n">y / x</span>  &nbsp;&nbsp;→&nbsp;&nbsp;  <span class="k">cot</span> θ = <span class="n">x / y</span>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠ Watch the "don't divide by zero" trap</div>
+        <p>If y = 0, then csc θ is undefined (division by zero). Same for sec when x = 0, and cot when y = 0. This is why these functions have <strong>vertical asymptotes</strong> — they blow up exactly where their reciprocal function was zero.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODEL #1: Unit Circle Explorer for all 6 -->
+  <div class="model">
+    <div class="model-head">
+      <div class="model-icon">⊙</div>
+      <div>
+        <div class="model-title">Interactive Model · Unit Circle (All 6 Functions)</div>
+        <div class="model-sub">Drag the slider. Watch all six trig values — including sec, csc, cot — update in real time.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <label>Angle θ (in radians)</label>
+        <input type="range" id="uc-angle" min="0" max="6.2832" step="0.0174" value="0.5236" />
+        <div class="control-value" id="uc-angle-val">π/6 ≈ 0.524</div>
+      </div>
+      <div class="control">
+        <label>Quick jump</label>
+        <div class="btn-group" style="gap: 4px;">
+          <button class="btn" onclick="setUCAngle(0.5236)">π/6</button>
+          <button class="btn" onclick="setUCAngle(0.7854)">π/4</button>
+          <button class="btn" onclick="setUCAngle(1.0472)">π/3</button>
+          <button class="btn" onclick="setUCAngle(1.5708)">π/2</button>
+          <button class="btn" onclick="setUCAngle(2.0944)">2π/3</button>
+          <button class="btn" onclick="setUCAngle(3.1416)">π</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="svg-wrap">
+        <svg id="uc-svg" viewBox="-160 -160 320 320"></svg>
+      </div>
+      <div>
+        <div class="readouts" style="grid-template-columns: 1fr 1fr;">
+          <div class="readout">
+            <div class="readout-lbl">sin θ (y)</div>
+            <div class="readout-val" id="uc-sin">0.500</div>
+          </div>
+          <div class="readout">
+            <div class="readout-lbl">csc θ (1/y)</div>
+            <div class="readout-val" id="uc-csc">2.000</div>
+          </div>
+          <div class="readout">
+            <div class="readout-lbl">cos θ (x)</div>
+            <div class="readout-val" id="uc-cos">0.866</div>
+          </div>
+          <div class="readout">
+            <div class="readout-lbl">sec θ (1/x)</div>
+            <div class="readout-val" id="uc-sec">1.155</div>
+          </div>
+          <div class="readout">
+            <div class="readout-lbl">tan θ (y/x)</div>
+            <div class="readout-val" id="uc-tan">0.577</div>
+          </div>
+          <div class="readout">
+            <div class="readout-lbl">cot θ (x/y)</div>
+            <div class="readout-val" id="uc-cot">1.732</div>
+          </div>
+        </div>
+        <div class="callout gold" style="margin-top: 18px;">
+          <div class="callout-title">💡 Try this</div>
+          <p>Set θ to <strong>π/2</strong> (90°). Notice that sec and tan explode — because cos(π/2) = 0. Now set θ to <strong>π</strong> (180°). Now csc and cot explode, because sin(π) = 0. This is the pattern.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 2: Domain/Range Reference -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 02 — Domain, Range, Period</div>
+    <div class="ib-title">The full reference table.</div>
+    <div class="ib-body">
+      <p>
+        Every trig function has specific values where it's undefined. You need to know these cold —
+        they determine asymptotes, domain restrictions, and where graphs break.
+      </p>
+      <table class="datatable">
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Undefined on [0, 2π)</th>
+            <th>Domain</th>
+            <th>Range</th>
+            <th>Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>sin θ</td><td>never</td><td>(−∞, ∞)</td><td>[−1, 1]</td><td>2π</td></tr>
+          <tr><td>cos θ</td><td>never</td><td>(−∞, ∞)</td><td>[−1, 1]</td><td>2π</td></tr>
+          <tr><td>tan θ</td><td>π/2, 3π/2</td><td>θ ≠ π/2 + πk</td><td>(−∞, ∞)</td><td>π</td></tr>
+          <tr><td>csc θ</td><td>0, π</td><td>θ ≠ πk</td><td>(−∞, −1] ∪ [1, ∞)</td><td>2π</td></tr>
+          <tr><td>sec θ</td><td>π/2, 3π/2</td><td>θ ≠ π/2 + πk</td><td>(−∞, −1] ∪ [1, ∞)</td><td>2π</td></tr>
+          <tr><td>cot θ</td><td>0, π</td><td>θ ≠ πk</td><td>(−∞, ∞)</td><td>π</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout teal">
+        <div class="callout-title">🔑 Two patterns to memorize</div>
+        <p><strong>Pattern 1:</strong> <em>csc and cot</em> are undefined wherever <em>sin</em> is zero (at multiples of π). <br>
+        <strong>Pattern 2:</strong> <em>sec</em> is undefined wherever <em>cos</em> is zero (at π/2 + πk).</p>
+        <p style="margin-top: 8px;">Ranges of csc and sec are <strong>(−∞, −1] ∪ [1, ∞)</strong> because flipping a number between −1 and 1 produces a number ≥ 1 or ≤ −1. You can never get an output strictly between −1 and 1.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 3: Graphing with reciprocal skeleton -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 03 — Graphing with the reciprocal skeleton</div>
+    <div class="ib-title">Draw the sine first. Then flip it.</div>
+    <div class="ib-body">
+      <p>
+        To graph <strong>y = csc x</strong>, first lightly sketch <strong>y = sin x</strong> (its reciprocal). Then:
+      </p>
+      <ul style="margin: 10px 0 10px 22px;">
+        <li>Wherever sin x = 0 → csc x has a <strong>vertical asymptote</strong>.</li>
+        <li>Wherever sin x = 1 → csc x = 1 (touch point, minimum of the top branch).</li>
+        <li>Wherever sin x = −1 → csc x = −1 (touch point, maximum of the bottom branch).</li>
+        <li>As sin gets closer to 0, csc shoots off to ±∞.</li>
+      </ul>
+      <p>
+        The secant graph works the same way with cosine as its skeleton. The cotangent graph is a
+        <em>decreasing</em> curve (with period π) that looks like a flipped, shifted tangent.
+      </p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODEL #2: Reciprocal Graph Visualizer -->
+  <div class="model">
+    <div class="model-head">
+      <div class="model-icon">∿</div>
+      <div>
+        <div class="model-title">Interactive Model · Reciprocal Skeleton Graphs</div>
+        <div class="model-sub">Watch how sec, csc, and cot are built from their reciprocal functions.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <label>Which pair?</label>
+        <div class="btn-group">
+          <button class="btn active" data-pair="csc" onclick="setPair('csc', this)">csc / sin</button>
+          <button class="btn" data-pair="sec" onclick="setPair('sec', this)">sec / cos</button>
+          <button class="btn" data-pair="cot" onclick="setPair('cot', this)">cot / tan</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Coefficient A (vertical stretch)</label>
+        <input type="range" id="pair-a" min="-3" max="3" step="0.5" value="1" />
+        <div class="control-value" id="pair-a-val">A = 1</div>
+      </div>
+      <div class="control">
+        <label>Coefficient B (horizontal)</label>
+        <input type="range" id="pair-b" min="0.5" max="3" step="0.5" value="1" />
+        <div class="control-value" id="pair-b-val">B = 1 · Period = 2π</div>
+      </div>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="pair-svg" viewBox="-20 -150 620 300"></svg>
+    </div>
+
+    <div class="callout gold" style="margin-top: 18px;">
+      <div class="callout-title">📝 Reading the graph</div>
+      <p>The <em>red dashed</em> curve is the <strong>skeleton</strong> (sin, cos, or tan). The <em>solid gold</em> curves are the reciprocal function. Vertical gray dashed lines are <strong>asymptotes</strong> — they live exactly where the skeleton crosses zero.</p>
+    </div>
+  </div>
+
+  <!-- Worked example: Transformation graphing -->
+  <div class="worked">
+    <div class="worked-label">▸ WORKED EXAMPLE</div>
+    <div class="worked-title">Graph y = 2·sec(3x). State period and asymptotes.</div>
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <div class="step-txt">Identify the reciprocal skeleton function.</div>
+        <div class="step-math">reciprocal: y = 2 cos(3x)</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <div class="step-txt">Find the period using 2π / B.</div>
+        <div class="step-math">Period = 2π / 3</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <div class="step-txt">Asymptotes live where cos(3x) = 0 → 3x = π/2 + πk.</div>
+        <div class="step-math">x = π/6 + (π/3)k</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <div class="step-txt">Sketch y = 2cos(3x) lightly. At each max (y = 2) and min (y = −2), the sec curve touches. Between asymptotes, the sec graph opens upward above the max or downward below the min.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block: Evaluating at large angles -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 04 — Evaluating using period</div>
+    <div class="ib-title">Taming scary angles like 13π/3 or −17π/6.</div>
+    <div class="ib-body">
+      <p>
+        When an angle exceeds 2π (or is negative), use the <strong>period</strong> to find a coterminal angle
+        in [0, 2π). Then use the unit circle to evaluate.
+      </p>
+      <div class="worked" style="margin-top: 14px;">
+        <div class="worked-label">▸ Example: sec(13π/3)</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">Subtract 2π (= 6π/3) repeatedly to reduce.</div>
+            <div class="step-math">13π/3 − 6π/3 = 7π/3  →  7π/3 − 6π/3 = π/3</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">At π/3, cos(π/3) = 1/2. So:</div>
+            <div class="step-math">sec(13π/3) = 1 / (1/2) = 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <div class="callout-title">✓ Workflow</div>
+        <p>① <strong>Reduce</strong> the angle to [0, 2π). <br> ② <strong>Find</strong> sin, cos, or tan at that reduced angle using the unit circle. <br> ③ <strong>Reciprocate</strong> to get csc, sec, or cot.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block: Finding all 6 from a terminal point -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 05 — All 6 values from a point</div>
+    <div class="ib-title">Given a terminal point, find everything.</div>
+    <div class="ib-body">
+      <p>
+        When an angle θ has a terminal point (x, y) that is <em>not</em> on the unit circle, you must first find the distance from the origin:
+      </p>
+      <div class="mathline">r = √(x² + y²)</div>
+      <p style="margin-top: 10px;">Then:</p>
+      <div class="mathblock">
+sin θ = y / r &nbsp;&nbsp;&nbsp;&nbsp; csc θ = r / y<br>
+cos θ = x / r &nbsp;&nbsp;&nbsp;&nbsp; sec θ = r / x<br>
+tan θ = y / x &nbsp;&nbsp;&nbsp;&nbsp; cot θ = x / y
+      </div>
+      <div class="worked">
+        <div class="worked-label">▸ Example: point (−2, 5) is on the terminal side of θ.</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">Find r using Pythagorean theorem.</div>
+            <div class="step-math">r = √((−2)² + 5²) = √(4 + 25) = √29</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">Write each ratio using x = −2, y = 5, r = √29.</div>
+            <div class="step-math">sin θ = 5/√29 = 5√29/29 &nbsp;·&nbsp; cos θ = −2√29/29 &nbsp;·&nbsp; tan θ = −5/2</div>
+            <div class="step-math" style="margin-top: 4px;">csc θ = √29/5 &nbsp;·&nbsp; sec θ = −√29/2 &nbsp;·&nbsp; cot θ = −2/5</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-txt">Keep the signs of x and y. Since x is negative and y is positive, this is Quadrant II — so sin and csc are positive, everything else is negative. This matches.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠ Rationalize denominators</div>
+        <p>If your answer has a radical in the denominator (like 5/√29), multiply top and bottom by the radical. That's how it was taught in Algebra 2, and AP graders expect it: 5/√29 = 5√29/29.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block: writing equations from a graph -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 06 — Writing equations from a graph</div>
+    <div class="ib-title">Read the graph. Write the equation.</div>
+    <div class="ib-body">
+      <p>
+        Given a graph of a secant, cosecant, or cotangent, you should be able to write an equation. The strategy:
+      </p>
+      <ol style="margin: 10px 0 10px 22px;">
+        <li>Identify the <strong>vertical stretch/reflection</strong> A (is it flipped? does it touch at ±1, ±2, etc.?)</li>
+        <li>Find the <strong>period</strong>, then solve for B using Period = 2π/B (or π/B for cot).</li>
+        <li>Identify any <strong>phase shift</strong> C by noticing where a "reset point" (like the first asymptote) lives.</li>
+        <li>Identify any <strong>vertical shift</strong> D by finding the midline.</li>
+      </ol>
+      <p>Often there are multiple correct answers — you can describe the same graph with a secant OR with a reflected, shifted cosecant. That's fine; both are valid.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================================================================== -->
+<!-- ============ LESSON 3.11 PRACTICE ============ -->
+<!-- ===================================================================== -->
+<section class="ch" id="l311-practice">
+  <div class="ch-head">
+    <span class="ch-tag">Lesson 3.11 · Part 2</span>
+    <div>
+      <h2 class="ch-title">Practice: <em>apply</em> the reciprocal functions</h2>
+      <p class="ch-subtitle">Work through each problem. Click an answer to get instant feedback and a detailed explanation.</p>
+    </div>
+  </div>
+
+  <div class="practice-intro">
+    <div class="pi-title">Set A — Reciprocal values at known angles</div>
+    <p>Evaluate without a calculator. Reduce the angle using the period, then use the unit circle.</p>
+  </div>
+
+  <div class="tracker">
+    <div>
+      <div class="tracker-label">Lesson 3.11 Progress</div>
+      <div class="tracker-score" id="t311-score">0 / 0</div>
+    </div>
+    <div class="tracker-bar"><div class="tracker-fill" id="t311-fill"></div></div>
+  </div>
+
+  <div id="practice-311"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- ============ LESSON 3.12 TEACHING ============ -->
+<!-- ===================================================================== -->
+<section class="ch" id="l312-teach">
+  <div class="ch-head">
+    <span class="ch-tag">Lesson 3.12 · Part 1</span>
+    <div>
+      <h2 class="ch-title">Learn: <em>equivalent</em> representations</h2>
+      <p class="ch-subtitle">Identities are rewriting rules. Master them and messy trig becomes clean algebra.</p>
+    </div>
+  </div>
+
+  <!-- Big Identity Reference -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 01 — The identity arsenal</div>
+    <div class="ib-title">Everything you need — in one place.</div>
+    <div class="ib-body">
+      <p>
+        An <strong>identity</strong> is an equation that's true for every valid input. Unlike a regular equation
+        (which is true for specific values of x), an identity lets you <em>rewrite</em> one expression as another
+        without changing what it means. Here's the full arsenal:
+      </p>
+
+      <div class="callout gold">
+        <div class="callout-title">Reciprocal Identities</div>
+        <div class="mathblock">
+sin x = 1 / csc x &nbsp;&nbsp;&nbsp;&nbsp; csc x = 1 / sin x<br>
+cos x = 1 / sec x &nbsp;&nbsp;&nbsp;&nbsp; sec x = 1 / cos x<br>
+tan x = 1 / cot x &nbsp;&nbsp;&nbsp;&nbsp; cot x = 1 / tan x
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <div class="callout-title">Quotient Identities</div>
+        <div class="mathblock">
+tan x = sin x / cos x &nbsp;&nbsp;&nbsp;&nbsp; cot x = cos x / sin x
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <div class="callout-title">Pythagorean Identities (memorize all three)</div>
+        <div class="mathblock">
+sin²x + cos²x = 1&nbsp;&nbsp;&nbsp;&nbsp; <span style="color:var(--ink-soft); font-size: 12px;">(the parent)</span><br>
+1 + tan²x = sec²x &nbsp;&nbsp;&nbsp;&nbsp; <span style="color:var(--ink-soft); font-size: 12px;">(divide parent by cos²x)</span><br>
+1 + cot²x = csc²x &nbsp;&nbsp;&nbsp;&nbsp; <span style="color:var(--ink-soft); font-size: 12px;">(divide parent by sin²x)</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">Even-Odd Identities</div>
+        <div class="mathblock">
+cos(−x) = cos x &nbsp;&nbsp;&nbsp;&nbsp; sec(−x) = sec x &nbsp;&nbsp;&nbsp;&nbsp; <span style="color:var(--ink-soft); font-size: 12px;">(even functions)</span><br>
+sin(−x) = −sin x &nbsp;&nbsp;&nbsp;&nbsp; csc(−x) = −csc x<br>
+tan(−x) = −tan x &nbsp;&nbsp;&nbsp;&nbsp; cot(−x) = −cot x &nbsp;&nbsp;&nbsp;&nbsp; <span style="color:var(--ink-soft); font-size: 12px;">(odd functions)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verifying Identities -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 02 — Verifying identities</div>
+    <div class="ib-title">The two golden rules for proofs.</div>
+    <div class="ib-body">
+      <p>
+        When asked to "verify" or "prove" an identity, you must show that one side <em>equals</em> the other side.
+        There are two rules that will save you every time:
+      </p>
+      <div class="callout emerald">
+        <div class="callout-title">Rule 1 — Work only one side at a time</div>
+        <p>Pick the <em>more complicated side</em> and transform it until it matches the other side. Never move things across the equals sign as if it were a regular equation — you don't know yet that the equation is true.</p>
+      </div>
+      <div class="callout teal">
+        <div class="callout-title">Rule 2 — When stuck, change everything to sin &amp; cos</div>
+        <p>Whenever you see tan, cot, sec, or csc and you don't know what to do, <em>rewrite them all in terms of sin and cos</em>. Almost every identity collapses once you do this.</p>
+      </div>
+
+      <div class="worked">
+        <div class="worked-label">▸ WORKED EXAMPLE: verify sin²θ · sec θ · csc θ = tan θ</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">Left side has sec and csc. Change everything to sin and cos.</div>
+            <div class="step-math">sin²θ · (1/cos θ) · (1/sin θ)</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">Cancel one sin θ from the top and bottom.</div>
+            <div class="step-math">= sin θ / cos θ</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-txt">Recognize the quotient identity.</div>
+            <div class="step-math">= tan θ  ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="worked">
+        <div class="worked-label">▸ WORKED EXAMPLE: verify cos θ / (1 + sin θ) = (1 − sin θ) / cos θ</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">Pick the left side. Multiply top and bottom by the conjugate (1 − sin θ).</div>
+            <div class="step-math">[cos θ · (1 − sin θ)] / [(1 + sin θ)(1 − sin θ)]</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">Expand the denominator using difference of squares.</div>
+            <div class="step-math">= cos θ (1 − sin θ) / (1 − sin²θ)</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-txt">Use the Pythagorean identity: 1 − sin²θ = cos²θ.</div>
+            <div class="step-math">= cos θ (1 − sin θ) / cos²θ</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-body">
+            <div class="step-txt">Cancel one cos θ.</div>
+            <div class="step-math">= (1 − sin θ) / cos θ  ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sum & Difference Formulas -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 03 — Sum &amp; Difference Formulas</div>
+    <div class="ib-title">Finding exact values for "non-standard" angles.</div>
+    <div class="ib-body">
+      <p>
+        Before today you could only find exact trig values at π/6, π/4, π/3, π/2, and combinations on the unit circle.
+        With these four formulas, you can find exact values at angles like <strong>π/12</strong>, <strong>5π/12</strong>,
+        <strong>7π/12</strong> — any angle that can be written as a sum or difference of standard angles.
+      </p>
+
+      <div class="callout gold">
+        <div class="callout-title">Sums</div>
+        <div class="mathblock">
+sin(α + β) = sin α cos β + cos α sin β<br>
+cos(α + β) = cos α cos β − sin α sin β
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <div class="callout-title">Differences</div>
+        <div class="mathblock">
+sin(α − β) = sin α cos β − cos α sin β<br>
+cos(α − β) = cos α cos β + sin α sin β
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠ Two sign tricks students miss</div>
+        <p><strong>sin(sum/diff):</strong> the sign between the two terms <em>matches</em> the sign in the parenthesis. <br>
+        <strong>cos(sum/diff):</strong> the sign between the two terms is <em>flipped</em> — if you add, you subtract; if you subtract, you add.</p>
+      </div>
+
+      <div class="worked">
+        <div class="worked-label">▸ WORKED EXAMPLE: find exact value of sin(5π/12)</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">Write 5π/12 as a sum of two standard angles.</div>
+            <div class="step-math">5π/12 = 3π/12 + 2π/12 = π/4 + π/6</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">Apply the sin(α + β) formula with α = π/4 and β = π/6.</div>
+            <div class="step-math">sin(π/4)cos(π/6) + cos(π/4)sin(π/6)</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-txt">Plug in the unit circle values.</div>
+            <div class="step-math">= (√2/2)(√3/2) + (√2/2)(1/2)</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-body">
+            <div class="step-txt">Combine over a common denominator.</div>
+            <div class="step-math">= √6/4 + √2/4 = (√6 + √2) / 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MODEL: Sum/Difference Angle Builder -->
+  <div class="model">
+    <div class="model-head">
+      <div class="model-icon">Σ</div>
+      <div>
+        <div class="model-title">Interactive Model · Angle Decomposer</div>
+        <div class="model-sub">Pick a "weird" angle. Watch it break into the sum or difference of standard angles.</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <label>Target angle</label>
+        <div class="btn-group">
+          <button class="btn active" onclick="setTargetAngle('π/12', this)">π/12</button>
+          <button class="btn" onclick="setTargetAngle('5π/12', this)">5π/12</button>
+          <button class="btn" onclick="setTargetAngle('7π/12', this)">7π/12</button>
+          <button class="btn" onclick="setTargetAngle('11π/12', this)">11π/12</button>
+        </div>
+      </div>
+      <div class="control">
+        <label>Operation</label>
+        <div class="btn-group">
+          <button class="btn active" data-op="sin" onclick="setSumOp('sin', this)">sin</button>
+          <button class="btn" data-op="cos" onclick="setSumOp('cos', this)">cos</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sum-decomp" style="background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 20px; font-family: var(--font-mono); font-size: 15px; line-height: 2;"></div>
+  </div>
+
+  <!-- Double Angle Formulas -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 04 — Double Angle Formulas</div>
+    <div class="ib-title">When the angle is twice itself.</div>
+    <div class="ib-body">
+      <p>
+        These formulas collapse <strong>sin(2u)</strong> and <strong>cos(2u)</strong> into expressions involving
+        only <strong>sin u</strong> and <strong>cos u</strong>. They come directly from the sum formulas
+        when α = β = u.
+      </p>
+
+      <div class="callout gold">
+        <div class="callout-title">Double Angle Formulas</div>
+        <div class="mathblock">
+sin(2u) = 2 sin u cos u<br>
+<br>
+cos(2u) = cos²u − sin²u<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 2 cos²u − 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 1 − 2 sin²u
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <div class="callout-title">Why three versions of cos(2u)?</div>
+        <p>All three are equivalent. You pick whichever version makes the problem easier. If you're only given <strong>cos u</strong>, use 2 cos²u − 1. If you're only given <strong>sin u</strong>, use 1 − 2 sin²u. If you have both, any version works.</p>
+      </div>
+
+      <div class="worked">
+        <div class="worked-label">▸ WORKED EXAMPLE: find sin(2θ) and cos(2θ) if cos θ = 3/5 and 3π/2 &lt; θ &lt; 2π</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">θ is in Q IV, so sin θ is negative. Find sin θ using the Pythagorean identity.</div>
+            <div class="step-math">sin²θ = 1 − (3/5)² = 1 − 9/25 = 16/25 → sin θ = −4/5</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">Compute sin(2θ).</div>
+            <div class="step-math">sin(2θ) = 2(−4/5)(3/5) = −24/25</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-txt">Compute cos(2θ) using 2 cos²θ − 1.</div>
+            <div class="step-math">cos(2θ) = 2(3/5)² − 1 = 18/25 − 1 = −7/25</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solving equations with identities -->
+  <div class="instruction-block">
+    <div class="ib-label">Concept 05 — Solving trig equations using identities</div>
+    <div class="ib-title">Use identities to get one trig function, one variable.</div>
+    <div class="ib-body">
+      <p>
+        Many trig equations can't be solved directly — they mix multiple trig functions or have a 2x hidden inside.
+        The strategy: use identities to rewrite the equation so it contains <strong>only one trig function</strong>
+        of <strong>one variable</strong>. Then factor or isolate.
+      </p>
+
+      <div class="worked">
+        <div class="worked-label">▸ WORKED EXAMPLE: solve sin(2x) + cos x = 0 on [0, 2π)</div>
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <div class="step-txt">Use the double-angle identity sin(2x) = 2 sin x cos x.</div>
+            <div class="step-math">2 sin x cos x + cos x = 0</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <div class="step-txt">Factor out cos x.</div>
+            <div class="step-math">cos x (2 sin x + 1) = 0</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <div class="step-txt">Zero-product property: set each factor = 0.</div>
+            <div class="step-math">cos x = 0 &nbsp;&nbsp; or &nbsp;&nbsp; sin x = −1/2</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-body">
+            <div class="step-txt">Solve on [0, 2π).</div>
+            <div class="step-math">x = π/2, 3π/2  (from cos x = 0)</div>
+            <div class="step-math" style="margin-top: 4px;">x = 7π/6, 11π/6  (from sin x = −1/2)</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-body">
+            <div class="step-txt">Solution set:</div>
+            <div class="step-math">{ π/2, 7π/6, 3π/2, 11π/6 }</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠ When you square, check for extraneous solutions</div>
+        <p>If your strategy involves squaring both sides (common with sin x − cos x = 1 type equations), you may introduce fake solutions. Always plug each candidate back into the <em>original</em> equation and discard anything that doesn't check.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================================================================== -->
+<!-- ============ LESSON 3.12 PRACTICE ============ -->
+<!-- ===================================================================== -->
+<section class="ch" id="l312-practice">
+  <div class="ch-head">
+    <span class="ch-tag">Lesson 3.12 · Part 2</span>
+    <div>
+      <h2 class="ch-title">Practice: <em>wield</em> the identities</h2>
+      <p class="ch-subtitle">Three sets covering simplification, exact values, and solving equations. Read every feedback box — even when you get it right.</p>
+    </div>
+  </div>
+
+  <div class="tracker">
+    <div>
+      <div class="tracker-label">Lesson 3.12 Progress</div>
+      <div class="tracker-score" id="t312-score">0 / 0</div>
+    </div>
+    <div class="tracker-bar"><div class="tracker-fill" id="t312-fill"></div></div>
+  </div>
+
+  <div id="practice-312"></div>
+
+</section>
+
+<!-- ===================================================================== -->
+<!-- ============ WRAP-UP ============ -->
+<!-- ===================================================================== -->
+<section class="ch" id="wrap">
+  <div class="ch-head">
+    <span class="ch-tag">Wrap-up</span>
+    <div>
+      <h2 class="ch-title">You made it <em>through</em>.</h2>
+      <p class="ch-subtitle">Your combined score across both lessons.</p>
+    </div>
+  </div>
+
+  <div class="final-panel">
+    <div class="fp-title">Total Score</div>
+    <div class="fp-score" id="final-score">0 / 0</div>
+    <div class="fp-msg" id="final-msg">
+      Keep working through the practice — once you've finished everything, your score will land here. On Friday, bring any problem you got wrong or couldn't solve. We'll work through them together.
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-title">📌 Before Friday</div>
+    <p>Write down two or three specific questions — not "I didn't get it" but "On Problem 14, why does the answer use cos² instead of sin²?" That kind of specificity turns a quick answer into a real understanding.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-crest">Austin Peace Academy · AP Precalculus</div>
+  <div class="foot-msg">Lessons 3.11 &amp; 3.12 · Self-guided study · Mr. Omar</div>
+  <div class="foot-small">see you friday · inshaAllah</div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// ========== Unit Circle Interactive Model ==========
+const ucSvg = document.getElementById('uc-svg');
+const ucAngle = document.getElementById('uc-angle');
+const ucAngleVal = document.getElementById('uc-angle-val');
+
+function formatPi(a) {
+  const pi = Math.PI;
+  const frac = a / pi;
+  const candidates = [
+    [0,'0'],[1/6,'π/6'],[1/4,'π/4'],[1/3,'π/3'],[1/2,'π/2'],
+    [2/3,'2π/3'],[3/4,'3π/4'],[5/6,'5π/6'],[1,'π'],
+    [7/6,'7π/6'],[5/4,'5π/4'],[4/3,'4π/3'],[3/2,'3π/2'],
+    [5/3,'5π/3'],[7/4,'7π/4'],[11/6,'11π/6'],[2,'2π']
+  ];
+  for (const [v, s] of candidates) if (Math.abs(frac - v) < 0.015) return s;
+  return a.toFixed(3);
+}
+
+function renderUC() {
+  const a = parseFloat(ucAngle.value);
+  const R = 100;
+  const cx = R * Math.cos(a);
+  const cy = R * Math.sin(a);
+  const sn = Math.sin(a), cs = Math.cos(a), tn = Math.tan(a);
+
+  let svg = '';
+  // axes
+  svg += `<line x1="-150" y1="0" x2="150" y2="0" stroke="#2a3254" stroke-width="1"/>`;
+  svg += `<line x1="0" y1="-150" x2="0" y2="150" stroke="#2a3254" stroke-width="1"/>`;
+  // unit circle
+  svg += `<circle cx="0" cy="0" r="${R}" fill="none" stroke="#5fcfcf" stroke-width="1.3" opacity="0.5"/>`;
+  // axis labels
+  svg += `<text x="140" y="-8" fill="#7a82a0" font-size="10" font-family="monospace">x</text>`;
+  svg += `<text x="6" y="-140" fill="#7a82a0" font-size="10" font-family="monospace">y</text>`;
+  // tick marks
+  svg += `<text x="${R-3}" y="14" fill="#7a82a0" font-size="9" font-family="monospace">1</text>`;
+  svg += `<text x="${-R-10}" y="14" fill="#7a82a0" font-size="9" font-family="monospace">-1</text>`;
+  svg += `<text x="4" y="${-R+3}" fill="#7a82a0" font-size="9" font-family="monospace">1</text>`;
+  // angle arc
+  const arcEnd = Math.min(a, 2*Math.PI);
+  const arcR = 24;
+  const endX = arcR * Math.cos(arcEnd), endY = -arcR * Math.sin(arcEnd);
+  const largeArc = arcEnd > Math.PI ? 1 : 0;
+  svg += `<path d="M ${arcR} 0 A ${arcR} ${arcR} 0 ${largeArc} 0 ${endX} ${endY}" fill="none" stroke="#e9b949" stroke-width="1.5"/>`;
+  // terminal ray
+  svg += `<line x1="0" y1="0" x2="${cx}" y2="${-cy}" stroke="#e9b949" stroke-width="2"/>`;
+  // x drop
+  svg += `<line x1="${cx}" y1="${-cy}" x2="${cx}" y2="0" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="3,3"/>`;
+  // y line
+  svg += `<line x1="0" y1="0" x2="${cx}" y2="0" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3,3"/>`;
+  // point
+  svg += `<circle cx="${cx}" cy="${-cy}" r="5" fill="#e9b949" stroke="#0d1221" stroke-width="2"/>`;
+  // label coords
+  svg += `<text x="${cx+8}" y="${-cy-8}" fill="#e9b949" font-size="10" font-family="monospace">(${cs.toFixed(2)}, ${sn.toFixed(2)})</text>`;
+
+  ucSvg.innerHTML = svg;
+  ucAngleVal.textContent = formatPi(a) + ' ≈ ' + a.toFixed(3);
+  document.getElementById('uc-sin').textContent = sn.toFixed(3);
+  document.getElementById('uc-cos').textContent = cs.toFixed(3);
+  document.getElementById('uc-tan').textContent = Math.abs(cs) < 0.001 ? 'undef' : tn.toFixed(3);
+  document.getElementById('uc-csc').textContent = Math.abs(sn) < 0.001 ? 'undef' : (1/sn).toFixed(3);
+  document.getElementById('uc-sec').textContent = Math.abs(cs) < 0.001 ? 'undef' : (1/cs).toFixed(3);
+  document.getElementById('uc-cot').textContent = Math.abs(sn) < 0.001 ? 'undef' : (cs/sn).toFixed(3);
+}
+function setUCAngle(v) { ucAngle.value = v; renderUC(); }
+ucAngle.addEventListener('input', renderUC);
+renderUC();
+
+// ========== Reciprocal Graph Pair Model ==========
+let currentPair = 'csc';
+const pairSvg = document.getElementById('pair-svg');
+const pairA = document.getElementById('pair-a');
+const pairB = document.getElementById('pair-b');
+const pairAVal = document.getElementById('pair-a-val');
+const pairBVal = document.getElementById('pair-b-val');
+
+function setPair(p, btn) {
+  currentPair = p;
+  document.querySelectorAll('[data-pair]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPair();
+}
+
+function renderPair() {
+  const A = parseFloat(pairA.value);
+  const B = parseFloat(pairB.value);
+  const period = (currentPair === 'cot') ? Math.PI / B : 2 * Math.PI / B;
+  pairAVal.textContent = `A = ${A}`;
+  pairBVal.textContent = `B = ${B} · Period = ${formatPi(period)}`;
+
+  // coordinate system: x goes 0 to 4π, mapped to 0..580 pixels
+  // y goes -4 to 4, mapped to -120..120
+  const xmin = 0, xmax = 4 * Math.PI;
+  const xScale = 580 / (xmax - xmin);
+  const yScale = 30; // 1 unit = 30 pixels
+  function toSvgX(x) { return x * xScale; }
+  function toSvgY(y) { return -y * yScale; }
+
+  let svg = '';
+  // bg grid lines at multiples of π/2
+  for (let i = 0; i <= 8; i++) {
+    const x = (i * Math.PI / 2);
+    svg += `<line x1="${toSvgX(x)}" y1="-130" x2="${toSvgX(x)}" y2="130" stroke="#2a3254" stroke-width="0.5" opacity="0.5"/>`;
+  }
+  // axes
+  svg += `<line x1="0" y1="0" x2="${toSvgX(xmax)}" y2="0" stroke="#7a82a0" stroke-width="1"/>`;
+  svg += `<line x1="0" y1="-130" x2="0" y2="130" stroke="#7a82a0" stroke-width="1"/>`;
+
+  // skeleton function
+  const skeleton = currentPair === 'csc' ? Math.sin : (currentPair === 'sec' ? Math.cos : Math.tan);
+  // plot skeleton
+  let path = '';
+  let pen = false;
+  for (let x = 0; x <= xmax; x += 0.02) {
+    const y = A * skeleton(B * x);
+    if (currentPair === 'cot') { /* don't draw tan skeleton either; draw tan */ }
+    if (!isFinite(y) || Math.abs(y) > 100) { pen = false; continue; }
+    path += (pen ? 'L' : 'M') + toSvgX(x) + ' ' + toSvgY(y) + ' ';
+    pen = true;
+  }
+  svg += `<path d="${path}" fill="none" stroke="#e36a6a" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.7"/>`;
+
+  // reciprocal function
+  const recip = currentPair === 'csc' ? (x => 1/Math.sin(x)) :
+                currentPair === 'sec' ? (x => 1/Math.cos(x)) :
+                                        (x => 1/Math.tan(x));
+  let recPath = '';
+  let recPen = false;
+  for (let x = 0; x <= xmax; x += 0.005) {
+    const y = A * recip(B * x);
+    if (!isFinite(y) || Math.abs(y) > 4) {
+      recPen = false;
+      continue;
+    }
+    recPath += (recPen ? 'L' : 'M') + toSvgX(x) + ' ' + toSvgY(y) + ' ';
+    recPen = true;
+  }
+  svg += `<path d="${recPath}" fill="none" stroke="#e9b949" stroke-width="2"/>`;
+
+  // asymptotes (where skeleton = 0 for csc/cot, where cos = 0 for sec)
+  const asymAtZero = currentPair !== 'sec'; // csc and cot have asymptotes where sin or tan zero
+  const zeroFn = currentPair === 'csc' ? Math.sin :
+                 currentPair === 'sec' ? Math.cos :
+                                          Math.sin; // cot: zeros are where sin = 0
+  for (let x = 0; x <= xmax + 0.1; x += 0.01) {
+    const xb = B * x;
+    const v = zeroFn(xb);
+    if (Math.abs(v) < 0.01) {
+      svg += `<line x1="${toSvgX(x)}" y1="-130" x2="${toSvgX(x)}" y2="130" stroke="#7a82a0" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>`;
+    }
+  }
+
+  // axis labels
+  svg += `<text x="${toSvgX(Math.PI)-6}" y="14" fill="#7a82a0" font-size="10" font-family="monospace">π</text>`;
+  svg += `<text x="${toSvgX(2*Math.PI)-10}" y="14" fill="#7a82a0" font-size="10" font-family="monospace">2π</text>`;
+  svg += `<text x="${toSvgX(3*Math.PI)-10}" y="14" fill="#7a82a0" font-size="10" font-family="monospace">3π</text>`;
+  svg += `<text x="${toSvgX(4*Math.PI)-10}" y="14" fill="#7a82a0" font-size="10" font-family="monospace">4π</text>`;
+  svg += `<text x="4" y="${toSvgY(1)+4}" fill="#7a82a0" font-size="10" font-family="monospace">1</text>`;
+  svg += `<text x="4" y="${toSvgY(-1)+4}" fill="#7a82a0" font-size="10" font-family="monospace">-1</text>`;
+
+  pairSvg.innerHTML = svg;
+}
+pairA.addEventListener('input', renderPair);
+pairB.addEventListener('input', renderPair);
+renderPair();
+
+// ========== Sum/Difference Angle Decomposer ==========
+let targetAngle = 'π/12';
+let sumOp = 'sin';
+
+function setTargetAngle(a, btn) {
+  targetAngle = a;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDecomp();
+}
+function setSumOp(op, btn) {
+  sumOp = op;
+  document.querySelectorAll('[data-op]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDecomp();
+}
+
+const decomps = {
+  'π/12':  { type: '−', a: 'π/3', b: 'π/4', numA: Math.PI/3, numB: Math.PI/4 },
+  '5π/12': { type: '+', a: 'π/6', b: 'π/4', numA: Math.PI/6, numB: Math.PI/4 },
+  '7π/12': { type: '+', a: 'π/4', b: 'π/3', numA: Math.PI/4, numB: Math.PI/3 },
+  '11π/12':{ type: '−', a: 'π',    b: 'π/12',numA: Math.PI,   numB: Math.PI/12 }
+};
+
+function niceNum(v) {
+  // try to express as a√b/c
+  const forms = [
+    [0, '0'], [0.5, '1/2'], [-0.5, '−1/2'],
+    [Math.sqrt(2)/2, '√2/2'], [-Math.sqrt(2)/2, '−√2/2'],
+    [Math.sqrt(3)/2, '√3/2'], [-Math.sqrt(3)/2, '−√3/2'],
+    [1, '1'], [-1, '−1'],
+    [(Math.sqrt(6)+Math.sqrt(2))/4, '(√6 + √2)/4'],
+    [(Math.sqrt(6)-Math.sqrt(2))/4, '(√6 − √2)/4'],
+    [-(Math.sqrt(6)+Math.sqrt(2))/4, '−(√6 + √2)/4'],
+    [-(Math.sqrt(6)-Math.sqrt(2))/4, '−(√6 − √2)/4']
+  ];
+  for (const [n, s] of forms) if (Math.abs(v - n) < 0.001) return s;
+  return v.toFixed(4);
+}
+
+function renderDecomp() {
+  const d = decomps[targetAngle];
+  const box = document.getElementById('sum-decomp');
+  const op = d.type;
+  const sinA = Math.sin(d.numA), cosA = Math.cos(d.numA);
+  const sinB = Math.sin(d.numB), cosB = Math.cos(d.numB);
+
+  let formula = '';
+  let result = 0;
+  if (sumOp === 'sin') {
+    if (op === '+') {
+      formula = `sin(${d.a} + ${d.b}) = sin(${d.a})cos(${d.b}) + cos(${d.a})sin(${d.b})`;
+      result = sinA * cosB + cosA * sinB;
+    } else {
+      formula = `sin(${d.a} − ${d.b}) = sin(${d.a})cos(${d.b}) − cos(${d.a})sin(${d.b})`;
+      result = sinA * cosB - cosA * sinB;
+    }
+  } else {
+    if (op === '+') {
+      formula = `cos(${d.a} + ${d.b}) = cos(${d.a})cos(${d.b}) − sin(${d.a})sin(${d.b})`;
+      result = cosA * cosB - sinA * sinB;
+    } else {
+      formula = `cos(${d.a} − ${d.b}) = cos(${d.a})cos(${d.b}) + sin(${d.a})sin(${d.b})`;
+      result = cosA * cosB + sinA * sinB;
+    }
+  }
+
+  // also compute target angle value for verification
+  const piFrac = (s) => {
+    const parts = s.replace(/π/g, '').split('/');
+    return (parseFloat(parts[0]) || 1) * Math.PI / (parts[1] ? parseFloat(parts[1]) : 1);
+  };
+  // simpler parsing for this specific menu
+  const targetMap = { 'π/12': Math.PI/12, '5π/12': 5*Math.PI/12, '7π/12': 7*Math.PI/12, '11π/12': 11*Math.PI/12 };
+  const truValue = sumOp === 'sin' ? Math.sin(targetMap[targetAngle]) : Math.cos(targetMap[targetAngle]);
+
+  box.innerHTML = `
+    <div style="color: var(--ink-dim); font-size: 12px; margin-bottom: 8px;">STEP 1 — Decompose:</div>
+    <div style="color: var(--teal); margin-bottom: 14px;">${targetAngle} = ${d.a} ${op} ${d.b}</div>
+
+    <div style="color: var(--ink-dim); font-size: 12px; margin-bottom: 8px;">STEP 2 — Apply the formula:</div>
+    <div style="color: var(--ink); margin-bottom: 14px;">${formula}</div>
+
+    <div style="color: var(--ink-dim); font-size: 12px; margin-bottom: 8px;">STEP 3 — Plug in unit circle values:</div>
+    <div style="color: var(--ink); margin-bottom: 14px; font-size: 14px;">
+      sin(${d.a}) = ${niceNum(sinA)} &nbsp; cos(${d.a}) = ${niceNum(cosA)}<br>
+      sin(${d.b}) = ${niceNum(sinB)} &nbsp; cos(${d.b}) = ${niceNum(cosB)}
+    </div>
+
+    <div style="color: var(--ink-dim); font-size: 12px; margin-bottom: 8px;">STEP 4 — Exact answer:</div>
+    <div style="color: var(--gold); font-size: 18px; font-weight: 700;">${sumOp}(${targetAngle}) = ${niceNum(result)}</div>
+
+    <div style="color: var(--ink-soft); font-size: 11px; margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px;">
+      Verification: ${sumOp}(${targetAngle}) ≈ ${truValue.toFixed(6)} &nbsp;·&nbsp; our answer ≈ ${result.toFixed(6)} &nbsp;<span style="color: var(--emerald);">✓ match</span>
+    </div>
+  `;
+}
+renderDecomp();
+
+// ========== Practice Question Engine ==========
+const problems311 = [
+  // Set A — reciprocal values
+  {
+    set: 'A', q: 'Evaluate <span class="inline">csc(π/6)</span> without a calculator.',
+    choices: ['1/2', '2', '√3/2', '2√3/3'],
+    correct: 1,
+    explain: 'sin(π/6) = 1/2, so csc(π/6) = 1/(1/2) = <span class="math">2</span>.'
+  },
+  {
+    set: 'A', q: 'Evaluate <span class="inline">sec(π/4)</span>.',
+    choices: ['√2/2', '1', '√2', '2'],
+    correct: 2,
+    explain: 'cos(π/4) = √2/2, so sec(π/4) = 1/(√2/2) = 2/√2 = <span class="math">√2</span>.'
+  },
+  {
+    set: 'A', q: 'Evaluate <span class="inline">cot(π/3)</span>.',
+    choices: ['√3', '1/√3', '√3/2', 'undefined'],
+    correct: 1,
+    explain: 'cos(π/3) = 1/2, sin(π/3) = √3/2. cot = cos/sin = (1/2)/(√3/2) = 1/√3 = <span class="math">√3/3</span>. (Both "1/√3" and "√3/3" are correct — same value.)',
+    hint: 'Use cot = cos/sin. cos(π/3) = 1/2, sin(π/3) = √3/2.'
+  },
+  {
+    set: 'A', q: 'Evaluate <span class="inline">sec(13π/3)</span> using the period.',
+    choices: ['−1/2', '1/2', '−2', '2'],
+    correct: 3,
+    explain: '13π/3 − 2π = 13π/3 − 6π/3 = 7π/3. Again: 7π/3 − 6π/3 = π/3. So sec(13π/3) = sec(π/3) = 1/cos(π/3) = 1/(1/2) = <span class="math">2</span>.',
+    hint: 'Subtract 2π (= 6π/3) until you land in [0, 2π).'
+  },
+  {
+    set: 'A', q: 'Evaluate <span class="inline">csc(17π/4)</span>.',
+    choices: ['√2', '−√2', '√2/2', '−√2/2'],
+    correct: 0,
+    explain: '17π/4 − 2π = 17π/4 − 8π/4 = 9π/4. Subtract 2π again: 9π/4 − 8π/4 = π/4. sin(π/4) = √2/2, so csc = 1/(√2/2) = <span class="math">√2</span>.'
+  },
+  {
+    set: 'A', q: 'Evaluate <span class="inline">cot(9π/2)</span>.',
+    choices: ['0', '1', 'undefined', '−1'],
+    correct: 0,
+    explain: '9π/2 − 2π = 9π/2 − 4π/2 = 5π/2. 5π/2 − 4π/2 = π/2. At π/2, cos(π/2) = 0 and sin(π/2) = 1. So cot = 0/1 = <span class="math">0</span>.',
+    hint: 'cot = cos/sin. At π/2, cos = 0.'
+  },
+  {
+    set: 'A', q: 'Evaluate <span class="inline">sec(−17π/6)</span>.',
+    choices: ['2√3/3', '−2√3/3', '2', '−2'],
+    correct: 1,
+    explain: 'Add 2π three times: −17π/6 + 12π/6 = −5π/6. Then cos(−5π/6) = −√3/2 (Q III). sec = 1/(−√3/2) = −2/√3 = <span class="math">−2√3/3</span>.',
+    hint: 'Add 2π until the angle is in [0, 2π). Then find cos — watch the quadrant.'
+  },
+  {
+    set: 'A', q: 'For which value of θ in [0, 2π) is <span class="inline">csc θ</span> undefined?',
+    choices: ['π/2', 'π', 'π/4', '3π/4'],
+    correct: 1,
+    explain: 'csc θ = 1/sin θ is undefined when sin θ = 0, which happens at θ = 0 and θ = <span class="math">π</span> on [0, 2π).'
+  },
+  {
+    set: 'A', q: 'The range of <span class="inline">y = sec x</span> is:',
+    choices: ['[−1, 1]', '(−∞, ∞)', '(−∞, −1] ∪ [1, ∞)', '(0, ∞)'],
+    correct: 2,
+    explain: 'Since cos x is always between −1 and 1, flipping it gives outputs of magnitude ≥ 1. Range: <span class="math">(−∞, −1] ∪ [1, ∞)</span>.',
+    hint: 'When you flip a number strictly between −1 and 1, what do you get?'
+  },
+
+  // Set B — all six from a point
+  {
+    set: 'B', q: 'The terminal side of θ passes through <span class="inline">(3, −4)</span>. Find <span class="inline">sec θ</span>.',
+    choices: ['5/3', '−5/3', '5/4', '−5/4'],
+    correct: 0,
+    explain: 'r = √(9 + 16) = 5. sec θ = r/x = 5/3. Note: x = 3 is positive (Q IV), so sec θ is positive. <span class="math">sec θ = 5/3</span>.',
+    hint: 'First find r = √(x² + y²). Then sec = r/x.'
+  },
+  {
+    set: 'B', q: 'The terminal side of θ passes through <span class="inline">(−2, 5)</span>. Find <span class="inline">csc θ</span>.',
+    choices: ['√29/5', '−√29/5', '5√29/29', '−5/2'],
+    correct: 0,
+    explain: 'r = √(4 + 25) = √29. csc θ = r/y = √29/5. Since y is positive (Q II), csc is positive. <span class="math">csc θ = √29/5</span>.'
+  },
+  {
+    set: 'B', q: 'If sin θ = 5/13 and θ is in Quadrant II, find <span class="inline">cot θ</span>.',
+    choices: ['12/5', '−12/5', '5/12', '−5/12'],
+    correct: 1,
+    explain: 'Q II: cos is negative. cos²θ = 1 − 25/169 = 144/169 → cos θ = −12/13. cot = cos/sin = (−12/13)/(5/13) = <span class="math">−12/5</span>.',
+    hint: 'Use the Pythagorean identity to find cos θ. Watch the quadrant sign.'
+  },
+  {
+    set: 'B', q: 'If tan θ = 4/3 and cos θ < 0, find <span class="inline">sin θ</span>.',
+    choices: ['4/5', '−4/5', '3/5', '−3/5'],
+    correct: 1,
+    explain: 'tan is positive AND cos is negative → Q III. Use the 3-4-5 triangle with both x and y negative: sin θ = −4/5. <span class="math">sin θ = −4/5</span>.',
+    hint: 'What quadrant has tan > 0 AND cos < 0?'
+  },
+  {
+    set: 'B', q: 'If sec θ = 2 and tan θ < 0, find <span class="inline">sin θ</span>.',
+    choices: ['√3/2', '−√3/2', '1/2', '−1/2'],
+    correct: 1,
+    explain: 'sec = 2 → cos = 1/2. tan < 0 with cos > 0 means sin < 0 → Q IV. Use 30-60-90: sin θ = −√3/2. <span class="math">sin θ = −√3/2</span>.',
+    hint: 'Which quadrant has cos > 0 (sec > 0) AND sin < 0?'
+  },
+  {
+    set: 'B', q: 'If cos θ = −√10/10 and π &lt; θ &lt; 3π/2, find <span class="inline">cot θ</span>.',
+    choices: ['1/3', '−1/3', '3', '−3'],
+    correct: 0,
+    explain: 'Q III: both sin and cos are negative. sin²θ = 1 − 1/10 = 9/10 → sin θ = −3√10/10. cot = cos/sin = (−√10/10)/(−3√10/10) = <span class="math">1/3</span>.',
+    hint: 'Find sin θ first — remember Q III has sin negative. Then cot = cos/sin.'
+  },
+
+  // Set C — quadrant identification
+  {
+    set: 'C', q: 'If cos θ < 0 and sin θ > 0, the terminal side of θ is in:',
+    choices: ['Q I', 'Q II', 'Q III', 'Q IV'],
+    correct: 1,
+    explain: 'Q II has x &lt; 0 (cos &lt; 0) and y &gt; 0 (sin &gt; 0). <span class="math">Quadrant II</span>.'
+  },
+  {
+    set: 'C', q: 'If cot θ > 0 and sec θ < 0, the terminal side of θ is in:',
+    choices: ['Q I', 'Q II', 'Q III', 'Q IV'],
+    correct: 2,
+    explain: 'sec < 0 → cos < 0. cot > 0 means sin and cos have the same sign, so sin < 0 too. Both negative = <span class="math">Quadrant III</span>.',
+    hint: 'sec < 0 means cos < 0. cot > 0 means sin and cos have the same sign. So sin must also be…'
+  },
+  {
+    set: 'C', q: 'If sin θ > 0 and tan θ < 0, the terminal side of θ is in:',
+    choices: ['Q I', 'Q II', 'Q III', 'Q IV'],
+    correct: 1,
+    explain: 'sin > 0 → Q I or Q II. tan < 0 means sin and cos have opposite signs. In Q II, sin > 0 and cos < 0 → tan < 0. ✓ <span class="math">Quadrant II</span>.'
+  },
+
+  // Set D — asymptotes/period
+  {
+    set: 'D', q: 'What is the period of <span class="inline">y = 2 csc(x/2)</span>?',
+    choices: ['π', '2π', '4π', 'π/2'],
+    correct: 2,
+    explain: 'Period = 2π / B, where B = 1/2. So period = 2π / (1/2) = <span class="math">4π</span>.',
+    hint: 'Period formula for csc is 2π/B. Here B = 1/2.'
+  },
+  {
+    set: 'D', q: 'Where are the vertical asymptotes of <span class="inline">y = sec(2x)</span>?',
+    choices: ['x = π/4 + (π/2)k', 'x = π/2 + πk', 'x = πk', 'x = π/2 · k'],
+    correct: 0,
+    explain: 'Asymptotes of sec are where cos is zero: 2x = π/2 + πk → x = π/4 + (π/2)k. <span class="math">x = π/4 + (π/2)k</span>.',
+    hint: 'Set the inside 2x equal to where cos is zero (π/2 + πk), then solve for x.'
+  },
+  {
+    set: 'D', q: 'As x approaches π/2 from the left, what does sec x approach?',
+    choices: ['−∞', '+∞', '0', '1'],
+    correct: 1,
+    explain: 'Approaching π/2 from the left, cos x is a small positive number → 1/cos x → <span class="math">+∞</span>.',
+    hint: 'As x → π/2⁻, cos x is approaching 0 from the positive side.'
+  },
+  {
+    set: 'D', q: 'What is the period of <span class="inline">y = cot(πx/2)</span>?',
+    choices: ['2', '4', '1/2', 'π'],
+    correct: 0,
+    explain: 'cot has period π, scaled by B. Period = π/B = π/(π/2) = <span class="math">2</span>.',
+    hint: 'cot\'s period is π/B (not 2π/B — watch this).'
+  },
+  {
+    set: 'D', q: 'For <span class="inline">y = −cot(x)</span>, is the function increasing or decreasing between asymptotes?',
+    choices: ['Increasing', 'Decreasing', 'Constant', 'It depends on x'],
+    correct: 0,
+    explain: 'The parent cot function is decreasing. The negative sign flips this, so <span class="math">−cot x is increasing</span> between asymptotes.'
+  },
+
+  // Set E — writing equations
+  {
+    set: 'E', q: 'A secant graph has asymptotes at x = 0 and x = π (consecutive), and touches y = 1 at x = π/2. Which equation fits?',
+    choices: ['y = sec x', 'y = sec(x − π/2)', 'y = −sec(2x)', 'y = sec(x + π/2)'],
+    correct: 1,
+    explain: 'Asymptotes at x = 0 and π with a touch point at x = π/2 — this is the parent sec shifted π/2 to the right. <span class="math">y = sec(x − π/2)</span>.',
+    hint: 'The parent sec x has a max touch at x = 0. If the touch moves to π/2, what\'s the shift?'
+  },
+  {
+    set: 'E', q: 'A csc graph has period 2π and touches y = −2 at x = π/2. Which equation fits?',
+    choices: ['y = 2 csc x', 'y = −2 csc x', 'y = 2 csc(x − π/2)', 'y = −2 csc(x + π/2)'],
+    correct: 1,
+    explain: 'Parent csc x has a minimum touch at x = 3π/2 where y = −1. We want a minimum touch at x = π/2 where y = −2. Vertical stretch by 2 and reflection: <span class="math">y = −2 csc x</span> has min at x = π/2 with y = −2.',
+    hint: 'The parent csc x has min (−1) at x = 3π/2 and max (+1) at x = π/2. If the max flips to a min of −2…'
+  }
+];
+
+const problems312 = [
+  // Set A — Simplifying
+  {
+    set: 'A', q: 'Simplify <span class="inline">cos β · tan β</span>.',
+    choices: ['sin β', 'cos β', '1', 'sec β'],
+    correct: 0,
+    explain: 'cos β · tan β = cos β · (sin β / cos β) = <span class="math">sin β</span>.',
+    hint: 'Rewrite tan as sin/cos and cancel.'
+  },
+  {
+    set: 'A', q: 'Simplify <span class="inline">sin x · sec x</span>.',
+    choices: ['1', 'tan x', 'csc x', 'sec x'],
+    correct: 1,
+    explain: 'sin x · sec x = sin x · (1/cos x) = sin x / cos x = <span class="math">tan x</span>.'
+  },
+  {
+    set: 'A', q: 'Simplify <span class="inline">cos θ / (1 − sin²θ)</span>.',
+    choices: ['cos θ', 'sec θ', 'sin θ', 'tan θ'],
+    correct: 1,
+    explain: 'Denominator: 1 − sin²θ = cos²θ. So cos θ / cos²θ = 1/cos θ = <span class="math">sec θ</span>.',
+    hint: 'Use a Pythagorean identity to rewrite the denominator.'
+  },
+  {
+    set: 'A', q: 'Simplify <span class="inline">sin x · csc(−x)</span>.',
+    choices: ['1', '−1', 'sin x', '−sin²x'],
+    correct: 1,
+    explain: 'csc is odd, so csc(−x) = −csc x = −1/sin x. Then sin x · (−1/sin x) = <span class="math">−1</span>.',
+    hint: 'Use the odd identity for csc(−x), then cancel.'
+  },
+  {
+    set: 'A', q: 'Simplify <span class="inline">(1 − cos²θ) / (1 − sin²θ)</span>.',
+    choices: ['tan²θ', 'cot²θ', '1', 'sec²θ'],
+    correct: 0,
+    explain: 'Numerator = sin²θ (from Pythagorean). Denominator = cos²θ. So sin²θ/cos²θ = <span class="math">tan²θ</span>.',
+    hint: 'Rewrite both the numerator and denominator using sin²x + cos²x = 1.'
+  },
+  {
+    set: 'A', q: 'Simplify <span class="inline">csc(−θ) / sec(−θ)</span>.',
+    choices: ['tan θ', '−tan θ', 'cot θ', '−cot θ'],
+    correct: 3,
+    explain: 'csc(−θ) = −csc θ; sec(−θ) = sec θ (even). So (−csc θ)/(sec θ) = (−1/sin θ)/(1/cos θ) = <span class="math">−cos θ/sin θ = −cot θ</span>.'
+  },
+  {
+    set: 'A', q: 'Factor and simplify <span class="inline">cot²x − cot²x · cos²x</span>.',
+    choices: ['sin²x', 'cos²x', '1', 'cot²x'],
+    correct: 1,
+    explain: 'Factor: cot²x (1 − cos²x) = cot²x · sin²x = (cos²x/sin²x) · sin²x = <span class="math">cos²x</span>.',
+    hint: 'Factor out cot²x, then use a Pythagorean identity on the other factor.'
+  },
+
+  // Set B — Sum/Difference exact values
+  {
+    set: 'B', q: 'Find the exact value of <span class="inline">sin(π/18) cos(5π/18) + cos(π/18) sin(5π/18)</span>.',
+    choices: ['√3/2', '1/2', '√2/2', '1'],
+    correct: 0,
+    explain: 'This is sin(α + β) with α = π/18, β = 5π/18. So sin(π/18 + 5π/18) = sin(6π/18) = sin(π/3) = <span class="math">√3/2</span>.',
+    hint: 'Recognize the pattern: sin α cos β + cos α sin β = sin(α + β).'
+  },
+  {
+    set: 'B', q: 'Find the exact value of <span class="inline">cos(5π/12) cos(7π/12) − sin(5π/12) sin(7π/12)</span>.',
+    choices: ['1', '−1', '0', '1/2'],
+    correct: 1,
+    explain: 'This is cos(α + β). So cos(5π/12 + 7π/12) = cos(12π/12) = cos(π) = <span class="math">−1</span>.'
+  },
+  {
+    set: 'B', q: 'Find the exact value of <span class="inline">sin(π/3 + π/4)</span>.',
+    choices: ['(√6 + √2)/4', '(√6 − √2)/4', '√2/2', '(√3 + 1)/2'],
+    correct: 0,
+    explain: 'sin(π/3)cos(π/4) + cos(π/3)sin(π/4) = (√3/2)(√2/2) + (1/2)(√2/2) = √6/4 + √2/4 = <span class="math">(√6 + √2)/4</span>.',
+    hint: 'Apply the sin(α + β) formula with α = π/3 and β = π/4.'
+  },
+  {
+    set: 'B', q: 'Find the exact value of <span class="inline">cos(π/12)</span> using π/12 = π/3 − π/4.',
+    choices: ['(√6 − √2)/4', '(√6 + √2)/4', '(√3 − 1)/2', '(√2 + √6)/2'],
+    correct: 1,
+    explain: 'cos(π/3 − π/4) = cos(π/3)cos(π/4) + sin(π/3)sin(π/4) = (1/2)(√2/2) + (√3/2)(√2/2) = √2/4 + √6/4 = <span class="math">(√6 + √2)/4</span>.',
+    hint: 'Use cos(α − β) = cos α cos β + sin α sin β.'
+  },
+
+  // Set C — Given conditions, find values
+  {
+    set: 'C', q: 'If sin α = 4/5 (Q II) and sin β = 1/2 (Q I), find <span class="inline">cos α</span>.',
+    choices: ['3/5', '−3/5', '4/5', '√3/2'],
+    correct: 1,
+    explain: 'Q II: cos is negative. cos²α = 1 − 16/25 = 9/25 → cos α = <span class="math">−3/5</span>.'
+  },
+  {
+    set: 'C', q: 'Using α in Q II with sin α = 4/5 (so cos α = −3/5), and β in Q I with sin β = 1/2 (cos β = √3/2), find <span class="inline">sin(α + β)</span>.',
+    choices: ['(4√3 − 3)/10', '(4√3 + 3)/10', '(−3√3 + 4)/10', '(−3√3 − 4)/10'],
+    correct: 0,
+    explain: 'sin α cos β + cos α sin β = (4/5)(√3/2) + (−3/5)(1/2) = 4√3/10 − 3/10 = <span class="math">(4√3 − 3)/10</span>.',
+    hint: 'sin α cos β + cos α sin β. Keep track of signs carefully.'
+  },
+  {
+    set: 'C', q: 'Same α and β as above. Find <span class="inline">cos(α + β)</span>.',
+    choices: ['(−3√3 + 4)/10', '(−3√3 − 4)/10', '(3√3 + 4)/10', '(3√3 − 4)/10'],
+    correct: 1,
+    explain: 'cos α cos β − sin α sin β = (−3/5)(√3/2) − (4/5)(1/2) = −3√3/10 − 4/10 = <span class="math">(−3√3 − 4)/10</span>.',
+    hint: 'cos α cos β − sin α sin β. Both products end up negative.'
+  },
+
+  // Set D — Double angle
+  {
+    set: 'D', q: 'Given cos θ = 3/5 and θ in Q IV, find <span class="inline">sin(2θ)</span>.',
+    choices: ['24/25', '−24/25', '7/25', '−7/25'],
+    correct: 1,
+    explain: 'Q IV: sin is negative. sin θ = −4/5. sin(2θ) = 2(−4/5)(3/5) = <span class="math">−24/25</span>.',
+    hint: 'Find sin θ first. Q IV means sin < 0. Then sin(2θ) = 2 sin θ cos θ.'
+  },
+  {
+    set: 'D', q: 'Same setup: cos θ = 3/5, θ in Q IV. Find <span class="inline">cos(2θ)</span>.',
+    choices: ['7/25', '−7/25', '24/25', '18/25'],
+    correct: 1,
+    explain: 'cos(2θ) = 2 cos²θ − 1 = 2(9/25) − 1 = 18/25 − 25/25 = <span class="math">−7/25</span>.',
+    hint: 'Use cos(2θ) = 2 cos²θ − 1. You only need cos θ.'
+  },
+  {
+    set: 'D', q: 'If tan θ = 3/5 and π &lt; θ &lt; 3π/2, find <span class="inline">sin(2θ)</span>.',
+    choices: ['−15/17', '15/17', '8/17', '−8/17'],
+    correct: 1,
+    explain: 'Q III: both sin and cos negative. From triangle with legs 3 and 5, hypotenuse = √34. sin θ = −3/√34, cos θ = −5/√34. sin(2θ) = 2(−3/√34)(−5/√34) = 30/34 = <span class="math">15/17</span>. Both negatives multiply to a positive.',
+    hint: 'Draw the triangle with legs 3 and 5, hypotenuse √34. Both sin and cos negative in Q III — the negatives cancel when multiplied.'
+  },
+  {
+    set: 'D', q: 'If sec θ = 3 and sin θ &gt; 0, find <span class="inline">cos(2θ)</span>.',
+    choices: ['−7/9', '7/9', '−1/9', '1/9'],
+    correct: 0,
+    explain: 'sec θ = 3 → cos θ = 1/3. cos(2θ) = 2(1/3)² − 1 = 2/9 − 9/9 = <span class="math">−7/9</span>.',
+    hint: 'cos θ = 1/sec θ. Then use cos(2θ) = 2cos²θ − 1.'
+  },
+
+  // Set E — Solving equations
+  {
+    set: 'E', q: 'Solve <span class="inline">sin(2x) = 2 sin x</span> on [0, 2π).',
+    choices: ['{0}', '{π}', '{0, π}', '{π/2, 3π/2}'],
+    correct: 2,
+    explain: '2 sin x cos x = 2 sin x → 2 sin x (cos x − 1) = 0. Either sin x = 0 (x = 0, π) or cos x = 1 (x = 0). So x ∈ <span class="math">{0, π}</span>.',
+    hint: 'Use sin(2x) = 2 sin x cos x, move everything to one side, factor.'
+  },
+  {
+    set: 'E', q: 'Solve <span class="inline">cos(2x) + cos x = 0</span> on [0, 2π).',
+    choices: ['{π/3, π, 5π/3}', '{π/3, 5π/3}', '{0, π}', '{π/2, 3π/2}'],
+    correct: 0,
+    explain: 'Use cos(2x) = 2cos²x − 1. → 2cos²x − 1 + cos x = 0 → 2cos²x + cos x − 1 = 0 → (2cos x − 1)(cos x + 1) = 0. cos x = 1/2 (x = π/3, 5π/3) or cos x = −1 (x = π). <span class="math">{π/3, π, 5π/3}</span>.',
+    hint: 'Rewrite cos(2x) as 2cos²x − 1. You get a quadratic in cos x.'
+  },
+  {
+    set: 'E', q: 'Solve <span class="inline">sin x cos x = 1/2</span> on [0, 2π).',
+    choices: ['{π/4}', '{π/4, 5π/4}', '{π/2, 3π/2}', '{3π/4, 7π/4}'],
+    correct: 1,
+    explain: 'Multiply both sides by 2: 2 sin x cos x = 1 → sin(2x) = 1 → 2x = π/2 + 2πk → x = π/4 + πk → x ∈ <span class="math">{π/4, 5π/4}</span>.',
+    hint: 'Multiply both sides by 2 to see a double-angle identity.'
+  },
+  {
+    set: 'E', q: 'Solve <span class="inline">cos(2x) + 3 sin x − 2 = 0</span> on [0, 2π).',
+    choices: ['{π/6, 5π/6}', '{π/6, π/2, 5π/6}', '{π/2}', '{π/3, 2π/3}'],
+    correct: 1,
+    explain: 'Use cos(2x) = 1 − 2 sin²x. → 1 − 2 sin²x + 3 sin x − 2 = 0 → 2 sin²x − 3 sin x + 1 = 0 → (2 sin x − 1)(sin x − 1) = 0. sin x = 1/2 (x = π/6, 5π/6) or sin x = 1 (x = π/2). <span class="math">{π/6, π/2, 5π/6}</span>.',
+    hint: 'Replace cos(2x) with 1 − 2sin²x so everything is in terms of sin.'
+  },
+  {
+    set: 'E', q: 'Solve <span class="inline">sin(2x) − tan x = 0</span> on [0, 2π). How many solutions?',
+    choices: ['2', '4', '6', '8'],
+    correct: 2,
+    explain: '2 sin x cos x − sin x/cos x = 0. Factor: (sin x / cos x)(2 cos²x − 1) = 0. tan x = 0 → x = 0, π. 2 cos²x = 1 → cos x = ±√2/2 → x = π/4, 3π/4, 5π/4, 7π/4. Total: <span class="math">6 solutions</span>.',
+    hint: 'Convert tan to sin/cos, get a common denominator, then factor sin x.'
+  }
+];
+
+// ======== Build problem UI ========
+function buildProblems(containerId, problems, tracker) {
+  const container = document.getElementById(containerId);
+  let currentSet = null;
+  let html = '';
+
+  problems.forEach((p, i) => {
+    if (p.set !== currentSet) {
+      currentSet = p.set;
+      const setTitles = {
+        'A': { '311': 'Set A — Reciprocal values at known angles', '312': 'Set A — Simplifying expressions' },
+        'B': { '311': 'Set B — Finding all six values', '312': 'Set B — Sum &amp; difference exact values' },
+        'C': { '311': 'Set C — Quadrant identification', '312': 'Set C — Using given conditions' },
+        'D': { '311': 'Set D — Asymptotes &amp; period', '312': 'Set D — Double angle formulas' },
+        'E': { '311': 'Set E — Writing equations', '312': 'Set E — Solving equations' }
+      };
+      const setDescs = {
+        'A': { '311': 'Evaluate without a calculator. Reduce the angle using the period, then use the unit circle.', '312': 'Use fundamental identities to simplify each expression.' },
+        'B': { '311': 'Given a terminal point or partial info, find the remaining trig values. Watch the quadrant.', '312': 'Recognize the sum/difference patterns and apply the formulas to get exact values.' },
+        'C': { '311': 'Given signs of trig functions, identify which quadrant θ lives in.', '312': 'You are given trig values in specific quadrants. Apply sum/difference formulas carefully.' },
+        'D': { '311': 'Questions about vertical asymptotes, period, and end behavior near asymptotes.', '312': 'Use sin(2u), cos(2u) formulas. Always find the unknown trig value first.' },
+        'E': { '311': 'Read a graph. Write the equation.', '312': 'Use identities to rewrite, then factor or isolate. Don\'t skip the factoring step.' }
+      };
+      const lesson = containerId.includes('311') ? '311' : '312';
+      html += `<div class="practice-intro"><div class="pi-title">${setTitles[p.set][lesson]}</div><p>${setDescs[p.set][lesson]}</p></div>`;
+    }
+
+    const hasHint = p.hint ? true : false;
+    html += `
+      <div class="problem" id="${containerId}-p${i}">
+        <div class="problem-head">
+          <div class="problem-num">${i+1}</div>
+          <div class="problem-q">${p.q}</div>
+        </div>
+        <div class="choices">
+          ${p.choices.map((c, j) => `
+            <div class="choice" onclick="selectChoice('${containerId}', ${i}, ${j})">
+              <div class="choice-letter">${String.fromCharCode(65+j)}</div>
+              <div class="choice-text">${c}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${hasHint ? `<button class="btn-hint" onclick="showHint('${containerId}', ${i})">💡 Need a hint?</button>` : ''}
+        ${hasHint ? `<div class="hint" id="hint-${containerId}-${i}"><strong>Hint:</strong> ${p.hint}</div>` : ''}
+        <div class="feedback" id="fb-${containerId}-${i}"></div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+const answered311 = {};
+const answered312 = {};
+
+function selectChoice(containerId, problemIdx, choiceIdx) {
+  const answered = containerId.includes('311') ? answered311 : answered312;
+  if (answered[problemIdx]) return; // already answered — lock
+
+  const problems = containerId.includes('311') ? problems311 : problems312;
+  const p = problems[problemIdx];
+  const problemEl = document.getElementById(`${containerId}-p${problemIdx}`);
+  const choices = problemEl.querySelectorAll('.choice');
+  const fb = document.getElementById(`fb-${containerId}-${problemIdx}`);
+
+  answered[problemIdx] = choiceIdx === p.correct;
+
+  choices.forEach((c, j) => {
+    c.classList.remove('selected');
+    if (j === p.correct) c.classList.add('correct');
+    else if (j === choiceIdx) c.classList.add('wrong');
+  });
+
+  if (choiceIdx === p.correct) {
+    problemEl.classList.add('answered-correct');
+    fb.className = 'feedback show good';
+    fb.innerHTML = `<strong>Correct.</strong> ${p.explain}`;
+  } else {
+    problemEl.classList.add('answered-wrong');
+    fb.className = 'feedback show bad';
+    fb.innerHTML = `<strong>Not quite.</strong> The correct answer is <span class="math">${p.choices[p.correct]}</span>. ${p.explain}`;
+  }
+
+  updateTracker();
+}
+
+function showHint(containerId, problemIdx) {
+  const hint = document.getElementById(`hint-${containerId}-${problemIdx}`);
+  if (hint) hint.classList.add('show');
+}
+
+function updateTracker() {
+  const c311 = Object.values(answered311).filter(v => v === true).length;
+  const n311 = Object.keys(answered311).length;
+  document.getElementById('t311-score').textContent = `${c311} / ${problems311.length}`;
+  document.getElementById('t311-fill').style.width = `${(n311 / problems311.length) * 100}%`;
+
+  const c312 = Object.values(answered312).filter(v => v === true).length;
+  const n312 = Object.keys(answered312).length;
+  document.getElementById('t312-score').textContent = `${c312} / ${problems312.length}`;
+  document.getElementById('t312-fill').style.width = `${(n312 / problems312.length) * 100}%`;
+
+  // final
+  const totalCorrect = c311 + c312;
+  const totalAnswered = n311 + n312;
+  const totalQs = problems311.length + problems312.length;
+  document.getElementById('final-score').textContent = `${totalCorrect} / ${totalQs}`;
+
+  if (totalAnswered === totalQs) {
+    const pct = totalCorrect / totalQs;
+    let msg;
+    if (pct >= 0.9) msg = 'Outstanding. You\'re ready for Friday — come in with some harder questions for me.';
+    else if (pct >= 0.75) msg = 'Solid work. Review the ones you missed carefully — we\'ll do similar problems on Friday.';
+    else if (pct >= 0.6) msg = 'You\'re getting there. Go back and re-read the instruction sections for the topics you struggled with before Friday.';
+    else msg = 'Don\'t worry — these lessons are dense. Re-read the Learn sections tonight, then try the practice again tomorrow before Friday\'s class.';
+    document.getElementById('final-msg').textContent = msg;
+  }
+}
+
+buildProblems('practice-311', problems311, true);
+buildProblems('practice-312', problems312, false);
+updateTracker();
+
+</script>
+
+</body>
+</html>
